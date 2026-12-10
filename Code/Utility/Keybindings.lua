@@ -41,9 +41,7 @@ local InvalidKeys = {
     LCTRL = true,
     RCTRL = true,
     TAB = true,
-    BACKSPACE = true,
     CAPSLOCK = true,
-    --F1 = true,          --Reserved for Settings
 };
 
 BindingUtil.KeyToAction = {};
