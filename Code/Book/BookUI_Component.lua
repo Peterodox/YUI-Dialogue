@@ -34,14 +34,7 @@ do  --Pagination
     function PageButtonMixin:SetSelected(state)
         if state == self.selected then return end;
         self.selected = state;
-
-        if state then
-            ThemeUtil:SetFontColor(self.PageText, PAGE_SELECTED_COLOR);
-            self.Background:SetTexCoord(780/1024, 820/1024, 1564/2048, 1604/2048);
-        else
-            ThemeUtil:SetFontColor(self.PageText, PAGE_NORMAL_COLOR);
-            self.Background:SetTexCoord(844/1024, 884/1024, 1564/2048, 1604/2048);
-        end
+        self:UpdateVisual();
     end
 
     function PageButtonMixin:OnEnter()
@@ -59,6 +52,16 @@ do  --Pagination
     function PageButtonMixin:SetUITexture(file)
         self.Background:SetTexture(file);
         self.Highlight:SetTexture(file);
+    end
+
+    function PageButtonMixin:UpdateVisual()
+        if self.selected then
+            ThemeUtil:SetFontColor(self.PageText, PAGE_SELECTED_COLOR);
+            self.Background:SetTexCoord(780/1024, 820/1024, 1564/2048, 1604/2048);
+        else
+            ThemeUtil:SetFontColor(self.PageText, PAGE_NORMAL_COLOR);
+            self.Background:SetTexCoord(844/1024, 884/1024, 1564/2048, 1604/2048);
+        end
     end
 end
 
@@ -290,11 +293,7 @@ do  --Header / Book Title
 
         if self.pageButtonPool then
             local function SetPageButtonSelected(pageButton)
-                if pageButton.selected then
-                    ThemeUtil:SetFontColor(pageButton.PageText, PAGE_SELECTED_COLOR);
-                else
-                    ThemeUtil:SetFontColor(pageButton.PageText, PAGE_NORMAL_COLOR);
-                end
+                pageButton:UpdateVisual();
             end
             self.pageButtonPool:ProcessActiveObjects(SetPageButtonSelected);
         end
@@ -386,6 +385,7 @@ do  --Header / Book Title
         local function RemovePageButton(pageButton)
             pageButton:Hide();
             pageButton:ClearAllPoints();
+            pageButton.selected = nil;
         end
 
         local function OnAcquirePageButton(pageButton)
