@@ -162,7 +162,8 @@ local function CreateSplashScreen()
     function UpdateStep()
         DeviceSelctor:SetShown(step == 1);
         ContinueButton:SetButtonText(step == 1 and CONTINUE or L["Got It"], true);
-        Text1:SetText(step == 1 and L["Tutorial Choose Input Device"] or L["Instruction Open Settings Console"]);
+        local settingsInstruction = addon.GetDBBool("GamePadStartClosesUI") and L["Instruction Open Settings Console Swapped"] or L["Instruction Open Settings Console"];
+        Text1:SetText(step == 1 and L["Tutorial Choose Input Device"] or settingsInstruction);
     end
 
     local function UpdateTheme()

@@ -105,6 +105,7 @@ do
 
         ["Instruction Open Settings"] = SETTINGS_DESC_SPACING,
         ["Instruction Open Settings Console"] = SETTINGS_DESC_SPACING,
+        ["Instruction Open Settings Console Swapped"] = SETTINGS_DESC_SPACING,
     };
 
     for lkey, iconOffsetY in pairs(LOCALE_KEYS) do

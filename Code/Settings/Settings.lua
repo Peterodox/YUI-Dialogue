@@ -2525,7 +2525,9 @@ do  --Create an entrance to settings in Blizzard addon settings window
                     Text:SetText(L["Instruction Open Settings No Keybind"]);
                 end
             else
-                if C_CVar.GetCVarBool("GamePadEnable") then
+                if C_CVar.GetCVarBool("GamePadEnable") and addon.GetDBBool("GamePadStartClosesUI") then
+                    Text:SetText(L["Instruction Open Settings Console Swapped"]);
+                elseif C_CVar.GetCVarBool("GamePadEnable") then
                     Text:SetText(L["Instruction Open Settings Console"]);
                 else
                     Text:SetText(L["Instruction Open Settings"]);

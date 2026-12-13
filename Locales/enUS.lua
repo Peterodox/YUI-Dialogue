@@ -371,6 +371,7 @@ L["Tutorial Settings Hotkey Console"] = "Press [KEY:PC:F1] or [KEY:CONSOLE:MENU]
 L["Tutorial Choose Input Device"] = "Choose your Input Device";
 L["Instruction Open Settings"] = "You can open settings by pressing [KEY:PC:F1] when the dialogue window is active.";    --Used in Game Menu - AddOns
 L["Instruction Open Settings Console"] = "You can open settings by pressing [KEY:PC:F1] or [KEY:CONSOLE:MENU] when the dialogue window is active.";
+L["Instruction Open Settings Console Swapped"] = "You can open settings by pressing [KEY:PC:F1] or the left menu button when the dialogue window is active.";   --Use this if "Start Button Closes Window" is enabled
 L["Instruction Open Settings Keybind Format"] = "You can open settings by pressing [%s] when the dialogue window is active.";
 L["Instruction Open Settings No Keybind"] = "You did not set a keybind to open settings.";
 L["HelpTip Warband Completed Quest"] = "This icon indicates the quest has been completed by your Warband.";
