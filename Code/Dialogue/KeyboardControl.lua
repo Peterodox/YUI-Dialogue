@@ -431,6 +431,20 @@ do  --GamePad/Controller
         end
     end
     addon.CallbackRegistry:Register("PostInputDeviceChanged", PostInputDeviceChanged);
+
+    local function Settings_GamePadStartClosesUI(dbValue)
+        --Swap the two menu buttons so Settings stays reachable
+        if dbValue == true then
+            KeyRemap.PADFORWARD = "ESCAPE";
+            KeyRemap.PADMENU = "ESCAPE";
+            KeyRemap.PADBACK = "SETTINGS";
+        else
+            KeyRemap.PADFORWARD = "SETTINGS";
+            KeyRemap.PADMENU = "SETTINGS";
+            KeyRemap.PADBACK = "ESCAPE";
+        end
+    end
+    addon.CallbackRegistry:Register("SettingChanged.GamePadStartClosesUI", Settings_GamePadStartClosesUI);
 end
 
 

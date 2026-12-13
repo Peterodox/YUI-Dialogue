@@ -237,6 +237,8 @@ L["Mobile Device Mode Desc"] = "Experimental Feature:\n\nIncreases UI and font s
 L["Mobile Device Mode Override Option"] = "This option currently has no effect because you have enabled \"Mobile Device Mode\" in Control.";
 L["GamePad Click First Object"] = "Click First Option";
 L["GamePad Click First Object Desc"] = "When starting a new interaction with an NPC, press the Confirm Button to click the first dialogue option.";
+L["GamePad Start Closes UI"] = "Start Button Closes Window";
+L["GamePad Start Closes UI Desc"] = "Swap the two menu buttons. The [KEY:CONSOLE:MENU] button closes the window, and the left menu button opens Settings.";
 
 L["Key Space"] = "Space";
 L["Key Interact"] = "Interact";

@@ -98,6 +98,7 @@ do
         ["TTS Use Hotkey Tooltip PlayStation"] = SETTINGS_DESC_SPACING,
         ["TTS Use Hotkey Tooltip Switch"] = SETTINGS_DESC_SPACING,
         ["Press Tab To Select Reward Desc"] = SETTINGS_DESC_SPACING,
+        ["GamePad Start Closes UI Desc"] = SETTINGS_DESC_SPACING,
 
         ["Tutorial Settings Hotkey"] = BANNER_TEXT_SPACING,
         ["Tutorial Settings Hotkey Console"] = BANNER_TEXT_SPACING,
