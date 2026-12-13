@@ -237,6 +237,8 @@ L["Mobile Device Mode Desc"] = "Experimental Feature:\n\nIncreases UI and font s
 L["Mobile Device Mode Override Option"] = "This option currently has no effect because you have enabled \"Mobile Device Mode\" in Control.";
 L["GamePad Click First Object"] = "Click First Option";
 L["GamePad Click First Object Desc"] = "When starting a new interaction with an NPC, press the Confirm Button to click the first dialogue option.";
+L["GamePad Start Closes UI"] = "Start Button Closes Window";
+L["GamePad Start Closes UI Desc"] = "Swap the two menu buttons. The [KEY:CONSOLE:MENU] button closes the window, and the left menu button opens Settings.";
 
 L["Key Space"] = "Space";
 L["Key Interact"] = "Interact";
@@ -369,6 +371,7 @@ L["Tutorial Settings Hotkey Console"] = "Press [KEY:PC:F1] or [KEY:CONSOLE:MENU]
 L["Tutorial Choose Input Device"] = "Choose your Input Device";
 L["Instruction Open Settings"] = "You can open settings by pressing [KEY:PC:F1] when the dialogue window is active.";    --Used in Game Menu - AddOns
 L["Instruction Open Settings Console"] = "You can open settings by pressing [KEY:PC:F1] or [KEY:CONSOLE:MENU] when the dialogue window is active.";
+L["Instruction Open Settings Console Swapped"] = "You can open settings by pressing [KEY:PC:F1] or the left menu button when the dialogue window is active.";   --Use this if "Start Button Closes Window" is enabled
 L["Instruction Open Settings Keybind Format"] = "You can open settings by pressing [%s] when the dialogue window is active.";
 L["Instruction Open Settings No Keybind"] = "You did not set a keybind to open settings.";
 L["HelpTip Warband Completed Quest"] = "This icon indicates the quest has been completed by your Warband.";

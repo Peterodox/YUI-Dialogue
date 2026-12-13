@@ -53,6 +53,7 @@ local DefaultValues = {
     CycleRewardHotkeyEnabled = false,           --Press Tab to cycle through choosable rewards
     DisableHotkeyForTeleport = false,           --Disable gossip hotkey when select teleportation
     GamePadClickFirstObject = false,            --If true, when starting a new interaction, pressing PAD1 will click the first object
+    GamePadStartClosesUI = false,               --If true, PADFORWARD closes the UI and PADBACK toggles Settings
     EmulateSwipe = true,
     MobileDeviceMode = false,
 
