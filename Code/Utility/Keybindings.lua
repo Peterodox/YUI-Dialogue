@@ -5,6 +5,7 @@ local CallbackRegistry = addon.CallbackRegistry;
 local pairs = pairs;
 local DB_Bindings;
 
+---@class DUIBindingUtil
 local BindingUtil = {};
 addon.BindingUtil = BindingUtil;
 
@@ -160,6 +161,24 @@ function BindingUtil:LoadBindings()
 
     BindingUtil:RemapActions();
     self:UpdateSettings();
+end
+
+do --Bind a mouse button
+    function BindingUtil:GetMouseButtonText(mouseButton)
+        -- Temp
+        if mouseButton == "MiddleButton" then
+            return 3;
+        else
+            local index = string.match(mouseButton, "Button(%d+)");
+            if index then
+                return index;
+            end
+        end
+    end
+
+    function BindingUtil:IsMouseButtonValidForBinding(mouseButton)
+        return mouseButton and mouseButton ~= "LeftButton" and mouseButton ~= "RightButton" and self:GetMouseButtonText(mouseButton);
+    end
 end
 
 do  --Control Used in KeyboardControl.lua

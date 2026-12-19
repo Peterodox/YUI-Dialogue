@@ -2,7 +2,7 @@ local _, addon = ...
 local L = addon.L;
 local ThemeUtil = addon.ThemeUtil;
 local CallbackRegistry = addon.CallbackRegistry;
-local BindingUtil = addon.BindingUtil;
+local BindingUtil = addon.BindingUtil; ---@type DUIBindingUtil
 local InCombatLockdown = InCombatLockdown;
 local pairs = pairs;
 
@@ -60,8 +60,12 @@ do
     end
     KeybindListener:SetScript("OnHide", KeybindListener.OnHide);
 
-    function KeybindListener:OnEvent(event)
+    function KeybindListener:OnEvent(event, ...)
         if event == "GLOBAL_MOUSE_DOWN" then
+            if self.owner and self.owner:IsMouseMotionFocus() and BindingUtil:IsMouseButtonValidForBinding(...) then
+                self:TrySaveBindingKey(...);
+                return;
+            end
             if self.owner and not self.owner:IsMouseMotionFocus() then
                 self:Hide();
             end
@@ -74,15 +78,17 @@ do
     function KeybindListener:OnKeyDown(key, down)
         if BindingUtil:IsKeyInvalid(key) then
             self:Hide();
-            return
+            return;
         end
+        self:TrySaveBindingKey(key);
+    end
 
+    function KeybindListener:TrySaveBindingKey(key)
         if self.owner then
             if self.owner.dbKey then
                 BindingUtil:CheckAndSetBindingKey(self.owner.dbKey, key, true);
             end
         end
-
         self:Hide();
     end
 
