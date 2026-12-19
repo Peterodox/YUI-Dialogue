@@ -3,8 +3,9 @@ local TooltipFrame = addon.SharedTooltip;
 local GetCurrentNPCInfo = addon.API.GetCurrentNPCInfo;
 
 local ipairs = ipairs;
-local UnitName = UnitName;
+--local UnitName = UnitName;
 
+---@class DUIGoosipDataProvider
 local DataProvider = {};
 addon.GossipDataProvider = DataProvider;
 

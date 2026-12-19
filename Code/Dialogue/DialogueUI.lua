@@ -6,7 +6,7 @@ local CameraUtil = addon.CameraUtil;
 local ThemeUtil = addon.ThemeUtil;
 local TooltipFrame = addon.SharedTooltip;
 local KeyboardControl = addon.KeyboardControl;
-local NameplateGossip = addon.NameplateGossip;
+--local NameplateGossip = addon.NameplateGossip;
 local AlertFrame = addon.AlertFrame;    --top right of the screen
 local ExperienceBar = addon.CreateStatusBar(nil, "xp");
 local ChatFrame = addon.ChatFrame;
@@ -15,7 +15,7 @@ local PlaySound = addon.PlaySound;
 local IsAutoSelectOption = addon.IsAutoSelectOption;
 local GetDBBool = addon.GetDBBool;
 local SwipeEmulator = addon.SwipeEmulator;
-local GossipDataProvider = addon.GossipDataProvider;
+local GossipDataProvider = addon.GossipDataProvider; ---@type DUIGoosipDataProvider
 local HeaderWidgetManger = addon.HeaderWidgetManger;
 local IS_MODERN_WOW = not addon.IS_CLASSIC;
 
@@ -996,8 +996,8 @@ function DUIDialogBaseMixin:SetQuestTextRange(questTextRange)
 end
 
 local function SortFunc_GossipOrder(a, b)
-    local override1 = GossipDataProvider:GetOverrideOrder(a.gossipOptionID);
-    local override2 = GossipDataProvider:GetOverrideOrder(b.gossipOptionID);
+    local override1 = GossipDataProvider:GetGossipOverrideOrder(a.gossipOptionID);
+    local override2 = GossipDataProvider:GetGossipOverrideOrder(b.gossipOptionID);
 
     if override1 and override2 and override1 ~= override2 then
         return override1 < override2;

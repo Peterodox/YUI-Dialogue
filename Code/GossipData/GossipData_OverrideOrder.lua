@@ -1,8 +1,8 @@
 local _, addon = ...
-local GossipDataProvider = addon.GossipDataProvider;
+local GossipDataProvider = addon.GossipDataProvider; ---@class DUIGoosipDataProvider
 
 
-local OverrideOrder = {
+local GossipOverrideOrder = {
     --Change the order of certain gossipOptions so player can proceed by pressing Space.
     --Smaller number means front
     --[gossipOptionID] = number,
@@ -13,6 +13,4 @@ local OverrideOrder = {
 };
 
 
-function GossipDataProvider:GetOverrideOrder(gossipOptionID)
-    return gossipOptionID and OverrideOrder[gossipOptionID];
 end

@@ -232,7 +232,7 @@ do  --Legacy Raid (LFR) show boss name and status in this wing
     };
 
 
-    local GossipDataProvider = addon.GossipDataProvider;
+    local GossipDataProvider = addon.GossipDataProvider; ---@type DUIGoosipDataProvider
     GossipDataProvider:AddDataSource(DataSource);
 
     local dungeonInfo, dungeonName;

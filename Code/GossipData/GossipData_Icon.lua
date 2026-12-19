@@ -1,5 +1,5 @@
 local _, addon = ...
-local GossipDataProvider = addon.GossipDataProvider;
+local GossipDataProvider = addon.GossipDataProvider; ---@class DUIGoosipDataProvider
 local L = addon.L;
 
 local ICON_PATH = "Interface/AddOns/DialogueUI/Art/Icons/";

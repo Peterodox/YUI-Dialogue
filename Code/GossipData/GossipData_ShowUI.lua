@@ -2,7 +2,7 @@
 -- These options usually open other Blizzard Interface, which may not work correctly if the UIParent is hidden  
 
 local _, addon = ...
-local GossipDataProvider = addon.GossipDataProvider;
+local GossipDataProvider = addon.GossipDataProvider; ---@class DUIGoosipDataProvider
 local GetInteractType = addon.API.GetInteractType;
 --local IsTargetAdventureMap = addon.API.IsTargetAdventureMap;
 

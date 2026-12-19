@@ -4,7 +4,7 @@
 
 local _, addon = ...
 local L = addon.L;
-local GossipDataProvider = addon.GossipDataProvider;
+local GossipDataProvider = addon.GossipDataProvider; ---@class DUIGoosipDataProvider
 local CallbackRegistry = addon.CallbackRegistry;
 local GetQuestName = addon.API.GetQuestName;
 

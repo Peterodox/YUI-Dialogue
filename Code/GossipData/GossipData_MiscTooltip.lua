@@ -133,7 +133,7 @@ do
     end
 end
 
-local GossipDataProvider = addon.GossipDataProvider;
+local GossipDataProvider = addon.GossipDataProvider; ---@type DUIGoosipDataProvider
 GossipDataProvider:AddDataSource(DataSource);
 
 

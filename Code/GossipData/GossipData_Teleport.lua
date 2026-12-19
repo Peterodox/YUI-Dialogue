@@ -3,7 +3,7 @@
 -- We use the NPC's ID to determine if teleport is available
 
 local _, addon = ...
-local GossipDataProvider = addon.GossipDataProvider;
+local GossipDataProvider = addon.GossipDataProvider; ---@type DUIGoosipDataProvider
 
 local IsTeleportNPC = {
     --[creatureID] = true,
