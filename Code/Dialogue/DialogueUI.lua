@@ -1044,11 +1044,16 @@ addon.SortFunc_GossipPrioritizeQuest = SortFunc_GossipPrioritizeQuest;
 
 local function SortFunc_PrioritizeCompleteQuest(a, b)
     if a.isComplete ~= b.isComplete then
-        return a.isComplete
+        return a.isComplete;
     elseif a.isAvailableQuest ~= b.isAvailableQuest then
-        return a.isAvailableQuest
+        return a.isAvailableQuest;
     else
-        return a.originalOrder < b.originalOrder
+        local priorityA = GossipDataProvider:GetQuestSortPriority(a.questID);
+        local priorityB = GossipDataProvider:GetQuestSortPriority(b.questID);
+        if priorityA ~= priorityB then
+            return priorityA > priorityB;
+        end
+        return a.originalOrder < b.originalOrder;
     end
 end
 
