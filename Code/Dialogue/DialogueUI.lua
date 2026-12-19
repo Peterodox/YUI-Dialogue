@@ -743,6 +743,7 @@ function DUIDialogBaseMixin:UseQuestLayout(state)
         local questID = GetQuestID();
         isQuestChanged = self.questID ~= questID;
         self.questID = questID;
+        self.retainQuestScrollOffset = not isQuestChanged;
 
         if (not self.questLayout) or forceUpdate then
             self.questLayout = true;
@@ -796,6 +797,7 @@ function DUIDialogBaseMixin:UseQuestLayout(state)
         self.questLayout = false;
         self.questID = nil;
         self.questIsFromGossip = nil;
+        self.retainQuestScrollOffset = nil;
         self.scrollViewHeight = self.scrollFrameBaseHeight;
         --self.ScrollFrame:SetPoint("TOPLEFT", self, "TOPLEFT", PADDING_H, -PADDING_TOP);
         self.ScrollFrame:SetPoint("TOPLEFT", self, "TOPLEFT", 0, -42);
@@ -912,7 +914,14 @@ function DUIDialogBaseMixin:IsScrollPassObjectives()
 end
 
 function DUIDialogBaseMixin:ResetScroll()
+    self.previousScrollOffset = self.ScrollFrame:GetScrollTarget();
     self.ScrollFrame:ResetScroll();
+end
+
+function DUIDialogBaseMixin:RestoreScrollOffset()
+    if self.retainQuestScrollOffset and self.previousScrollOffset then
+        self.ScrollFrame:SnapTo(self.previousScrollOffset);
+    end
 end
 
 function DUIDialogBaseMixin:SetScrollable(scrollable)
@@ -2530,6 +2539,8 @@ function DUIDialogBaseMixin:OnHide()
     self.hintText = nil;
     self.translatorEnabled = nil;
     self.contentHeight = 0;
+    self.retainQuestScrollOffset = nil;
+    self.previousScrollOffset = nil;
 
     self:UnregisterEvent("GOSSIP_SHOW");
     self:UnregisterEvent("GOSSIP_CLOSED");
@@ -2632,6 +2643,7 @@ function DUIDialogBaseMixin:UpdateQuestItems()
                 f:SetScript("OnUpdate", nil);
                 if self.questLayout and self.handler and self:IsShown() then
                     self[self.handler](self);
+                    self:RestoreScrollOffset();
                 end
             end
         end
