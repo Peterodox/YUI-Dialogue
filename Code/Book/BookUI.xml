@@ -184,6 +184,7 @@
             <OnLoad method="OnLoad"/>
             <OnShow method="OnShow"/>
             <OnHide method="OnHide"/>
+            <OnEvent method="OnEvent"/>
             <OnMouseUp method="OnMouseUp"/>
         </Scripts>
     </Frame>

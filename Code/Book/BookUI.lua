@@ -1476,6 +1476,13 @@ do  --Main UI
         FadeHelper:FadeInUI(self);
     end
 
+    function DUIBookUIMixin:OnEvent(event, ...)
+        if event == "GLOBAL_MOUSE_DOWN" then
+            local button = ...;
+            self:OnKeyDown(button, nil, true);
+        end
+    end
+
     function DUIBookUIMixin:OnMouseUp(button)
         if button == "LeftButton" then
             if GetDBBool("TTSEnabled") and GetDBBool("BookTTSClickToRead") and (not SwipeEmulator:ShouldConsumeClick()) then
@@ -1729,16 +1736,18 @@ do  --Keyboard Control, In Combat Behavior
             self:SetScript("OnGamePadButtonDown", self.OnGamePadButtonDown);
             self:SetScript("OnGamePadButtonUp", self.OnGamePadButtonUp);
             self:EnableGamePadStick(true);
+            self:RegisterEvent("GLOBAL_MOUSE_DOWN");
         else
             self:SetScript("OnKeyDown", nil);
             self:SetScript("OnGamePadStick", nil);
             self:SetScript("OnGamePadButtonDown", nil);
             self:SetScript("OnGamePadButtonUp", nil);
             self:EnableGamePadStick(false);
+            self:UnregisterEvent("GLOBAL_MOUSE_DOWN");
         end
     end
 
-    function DUIBookUIMixin:OnKeyDown(key)
+    function DUIBookUIMixin:OnKeyDown(key, fromGamePad, fromMouseButton)
         local valid = false;
 
         if key == "ESCAPE" then
@@ -1769,7 +1778,7 @@ do  --Keyboard Control, In Combat Behavior
 
         if InCombatLockdown() then
             self:Hide();
-        else
+        elseif not fromMouseButton then
             self:SetPropagateKeyboardInput(not valid);
         end
     end
