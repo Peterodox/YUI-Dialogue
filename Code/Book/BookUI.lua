@@ -5,7 +5,7 @@ local BookComponent = addon.BookComponent;
 local GetDBBool = addon.GetDBBool;
 local CallbackRegistry = addon.CallbackRegistry;
 local TTSUtil = addon.TTSUtil;
-local BindingUtil = addon.BindingUtil;
+local BindingUtil = addon.BindingUtil; ---@type DUIBindingUtil
 local SwipeEmulator = addon.SwipeEmulator;
 local FadeHelper = addon.UIParentFadeHelper;
 local Round = API.Round;
@@ -1748,13 +1748,18 @@ do  --Keyboard Control, In Combat Behavior
             else
                 self:Hide();
             end
-        elseif key == "F1" then
-            valid = true;
-            addon.SettingsUI:ToggleUI();
-        elseif BindingUtil:GetActiveKeyAction(key) == "TTS" and (not IsModifierKeyDown()) and GetDBBool("TTSEnabled") and GetDBBool("TTSUseHotkey") then
-            valid = true;
-            addon.TTSUtil:ToggleSpeaking("book");
         else
+            local action = BindingUtil:GetActiveKeyAction(key);
+            if action == "Settings" then
+                valid = true;
+                addon.SettingsUI:ToggleUI();
+            elseif action == "TTS" and (not IsModifierKeyDown()) and GetDBBool("TTSEnabled") and GetDBBool("TTSUseHotkey") then
+                valid = true;
+                addon.TTSUtil:ToggleSpeaking("book");
+            end
+        end
+
+        if not valid then
             local action = GetBindingAction(key);
             if action == "OPENALLBAGS" or action == "TOGGLEBACKPACK" then
                 valid = true;
