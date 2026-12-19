@@ -1637,8 +1637,6 @@ function DUIDialogBaseMixin:HandleQuestDetail(playFadeIn)
     rewardList, self.chooseItems = addon.BuildRewardList();
 
     if rewardList and #rewardList > 0 then
-        self:RegisterEvent("QUEST_ITEM_UPDATE");
-
         offsetY = offsetY + PARAGRAPH_SPACING;
         local subheader = self:AcquireAndSetSubHeader( (#rewardList == 1 and L["Reward"]) or L["Rewards"] );
         subheader:SetPoint("TOPLEFT", self.ContentFrame, "TOPLEFT", PADDING_H * FRAME_SIZE_MULTIPLIER, -offsetY);
@@ -1894,8 +1892,6 @@ function DUIDialogBaseMixin:HandleQuestComplete(playFadeIn)
     end
 
     if rewardList and #rewardList > 0 then
-        self:RegisterEvent("QUEST_ITEM_UPDATE");
-
         offsetY = offsetY + PARAGRAPH_SPACING;
         local subheader = self:AcquireAndSetSubHeader( (#rewardList == 1 and L["Reward"]) or L["Rewards"] );
         subheader:SetPoint("TOPLEFT", self.ContentFrame, "TOPLEFT", PADDING_H * FRAME_SIZE_MULTIPLIER, -offsetY);
@@ -2491,6 +2487,7 @@ function DUIDialogBaseMixin:OnShow()
     self:RegisterEvent("PLAYER_REGEN_DISABLED");
     self:RegisterEvent("LOADING_SCREEN_ENABLED");
     self:RegisterEvent("ADVENTURE_MAP_OPEN");
+    self:RegisterEvent("QUEST_ITEM_UPDATE");
 
     if IS_MODERN_WOW then
         self:RegisterEvent("PLAYER_CHOICE_UPDATE");   --Watch TRAIT_SYSTEM_INTERACTION_STARTED
@@ -2525,6 +2522,7 @@ function DUIDialogBaseMixin:OnHide()
     self.selectedGossipIndex = nil;
     self.consumeGossipClose = nil;
     self.questIsFromGossip = nil;
+    self.questHasRewards = nil;
     self.chooseItems = nil;
     self.handler = nil;
     self.handlerArgs = nil;
@@ -2611,10 +2609,14 @@ function DUIDialogBaseMixin:ClearButtonHighlight(optionButton)
     end
 end
 
-function DUIDialogBaseMixin:UpdateRewards()
+function DUIDialogBaseMixin:UpdateQuestItems()
     if self.questLayout and self.handler then
         --New items might appear after "QUEST_ITEM_UPDATE"
         --self.itemButtonPool:CallActive("Refresh");
+
+        if not (self.questHasRewards or (self.handler == "HandleQuestDetail" or self.handler == "HandleQuestProgress")) then
+            return;
+        end
 
         if not self.rewardUpdator then
             self.rewardUpdator = CreateFrame("Frame", self);
@@ -2642,7 +2644,7 @@ end
 
 function DUIDialogBaseMixin:OnEvent(event, ...)
     if event == "QUEST_ITEM_UPDATE" then
-        self:UpdateRewards();
+        self:UpdateQuestItems();
     elseif event == "GOSSIP_SHOW" then
         self.keepGossipHistory = true;
     elseif event == "GOSSIP_CLOSED" then
@@ -3093,10 +3095,12 @@ do  --Quest Rewards
 
     local GetQuestItemInfoLootType = API.GetQuestItemInfoLootType;
 
+    ---Used to format a list of items like rewards or required items.
     function DUIDialogBaseMixin:FormatRewards(offsetY, rewardList)
         -- 4 x 2 Grid Layout:
         -- ItemButton: 2x2
         -- SmallItemButton: 1x1
+
         local baseOffsetX = PADDING_H * FRAME_SIZE_MULTIPLIER;
         local chooseItems = self.chooseItems;
 
@@ -3203,6 +3207,8 @@ do  --Quest Rewards
                 end
             end
         end
+
+        self.questHasRewards = true;
 
         local width, height = GridLayout:GetWrappedSize();
 
