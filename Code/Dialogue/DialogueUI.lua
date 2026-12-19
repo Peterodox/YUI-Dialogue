@@ -3643,7 +3643,7 @@ do  --Generic Settings Registry
     end
     CallbackRegistry:Register("UseRoleplayName", Settings_UseRoleplayName);
 
-    local function GenericOnSettingsChanged(dbValue, userInput)
+    local function GenericOnSettingsChanged(_, userInput)
         if userInput then
             MainFrame:OnSettingsChanged();
         end

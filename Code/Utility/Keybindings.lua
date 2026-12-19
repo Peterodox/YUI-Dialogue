@@ -106,7 +106,8 @@ function BindingUtil:CheckAndSetBindingKey(action, newKey, override)
     end
 
     if result == SetBindingResult.Success then
-        self:LoadBindings();
+        local userInput = true; -- This function is always called manually
+        self:LoadBindings(userInput);
     end
 
     return result
@@ -125,7 +126,7 @@ function BindingUtil:RemapActions()
     end
 end
 
-function BindingUtil:LoadBindings()
+function BindingUtil:LoadBindings(userInput)
     self.KeyToAction = {};
     self.ActionToKey = {};
 
@@ -160,7 +161,7 @@ function BindingUtil:LoadBindings()
     end
 
     BindingUtil:RemapActions();
-    self:UpdateSettings();
+    self:UpdateSettings(userInput);
 end
 
 do --Bind a mouse button
@@ -185,7 +186,7 @@ do  --Control Used in KeyboardControl.lua
     local ActiveKeyActions = {};
     local ActiveActionKeys = {};
 
-    function BindingUtil:UpdateSettings()
+    function BindingUtil:UpdateSettings(userInput)
         ActiveKeyActions = {};
         ActiveActionKeys = {};
 
@@ -213,7 +214,7 @@ do  --Control Used in KeyboardControl.lua
             end
         end
 
-        CallbackRegistry:Trigger("CustomBindingChanged");
+        CallbackRegistry:Trigger("CustomBindingChanged", 1, userInput); -- second param is irrelevant
     end
 
     function BindingUtil:GetActiveKeyAction(key)
@@ -250,8 +251,8 @@ end
 CallbackRegistry:Register("ADDON_LOADED", DialogueUI_Loaded);
 
 
-local function Settings_UseCustomBindings(dbValue)
-    BindingUtil:LoadBindings();
+local function Settings_UseCustomBindings(dbValue, userInput)
+    BindingUtil:LoadBindings(userInput);
 end
 CallbackRegistry:Register("SettingChanged.UseCustomBindings", Settings_UseCustomBindings);
 CallbackRegistry:Register("SettingChanged.PrimaryControlKey", Settings_UseCustomBindings);
