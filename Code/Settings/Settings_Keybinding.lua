@@ -191,8 +191,10 @@ do
         end
     end
 
-    function DUIDialogSettingsKeybindingMixin:OnMouseDown()
-        self.ValueText:SetPoint("CENTER", self, "CENTER", 0, 1);
+    function DUIDialogSettingsKeybindingMixin:OnMouseDown(button)
+        if button == "LeftButton" or button == "RightButton" then
+            self.ValueText:SetPoint("CENTER", self, "CENTER", 0, 1);
+        end
     end
 
     function DUIDialogSettingsKeybindingMixin:OnMouseUp()
