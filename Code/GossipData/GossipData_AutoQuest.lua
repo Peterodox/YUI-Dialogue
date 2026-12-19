@@ -11,6 +11,18 @@ local GetQuestName = addon.API.GetQuestName;
 local AutoCompleteQuestName = {};
 
 local AutoCompleteQuestID = {
+    --Winter Veil
+    ----You're a Mean One...
+    [6983] = true,
+    [7043] = true,
+    ----Reward Enchanted Snowflake
+    [99631] = true,
+    [93452] = true,
+    [99644] = true,
+    [99601] = true,
+    [99681] = true,
+
+
     --Midnight Meta
     [93909] = true,
     [93910] = true,
