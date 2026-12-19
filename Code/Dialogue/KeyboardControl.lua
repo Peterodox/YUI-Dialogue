@@ -2,10 +2,9 @@
 
 
 local _, addon = ...
-local API = addon.API;
 local Clipboard = addon.Clipboard;
 local SecureButtonContainer = addon.SecureButtonContainer;
-local BindingUtil = addon.BindingUtil;
+local BindingUtil = addon.BindingUtil; ---@type DUIBindingUtil
 
 
 local GAMEPAD_CONFIRM = "PAD1";
@@ -120,6 +119,12 @@ function KeyboardControl:OnEvent(event, ...)
         end
     elseif event == "UPDATE_BINDINGS" then
         self.bindingDirty = true;
+    elseif event == "GLOBAL_MOUSE_DOWN" then
+        local button = ...;
+        local action = BindingUtil:GetActiveKeyAction(button);
+        if action then
+            KeyboardControl:OnKeyDown(button, nil, true);
+        end
     end
 end
 KeyboardControl:SetScript("OnEvent", KeyboardControl.OnEvent);
@@ -144,7 +149,7 @@ end
 
 KeyboardControl:SetScript("OnShow", KeyboardControl.OnShow);
 
-function KeyboardControl:OnKeyDown(key, fromGamePad)
+function KeyboardControl:OnKeyDown(key, fromGamePad, fromMouseButton)
     local inCombat = InCombatLockdown();
 
     if SecureButtonContainer:IsActionKey(key) and not inCombat then
@@ -248,7 +253,7 @@ function KeyboardControl:OnKeyDown(key, fromGamePad)
         end
     end
 
-    if not inCombat then
+    if not (inCombat or fromMouseButton) then
         KeyboardControl:SetPropagateKeyboardInput(not valid);
     end
 end
@@ -276,6 +281,7 @@ function KeyboardControl:SetParentFrame(frame, inCombat)
         listener:SetScript("OnGamePadButtonUp", self.OnGamePadButtonUp)
         listener:EnableGamePadButton(true);
         listener:EnableKeyboard(true);
+        KeyboardControl:RegisterEvent("GLOBAL_MOUSE_DOWN"); -- It's always "KeyboardControl" frame that handles the events
     end
 end
 
@@ -293,6 +299,9 @@ function KeyboardControl:StopListeningKeys()
 
     self:EnableKeyboard(false);
     self.combatFrame:EnableKeyboard(false);
+
+    self:UnregisterEvent("GLOBAL_MOUSE_DOWN");
+    self.combatFrame:UnregisterEvent("GLOBAL_MOUSE_DOWN");
 end
 
 function KeyboardControl:UpdateParentForCombat(inCombat)
