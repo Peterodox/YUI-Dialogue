@@ -9,7 +9,7 @@ local GossipDataProvider = addon.GossipDataProvider; ---@type DUIGoosipDataProvi
 local ThemeUtil = addon.ThemeUtil;
 local RewardTooltipCode = addon.RewardTooltipCode;
 local SwipeEmulator = addon.SwipeEmulator;
-local BindingUtil = addon.BindingUtil;
+local BindingUtil = addon.BindingUtil; ---@type DUIBindingUtil
 local IsCtrlDown = addon.DeviceUtil.IsCtrlDown;
 
 -- User Settings
@@ -1009,6 +1009,7 @@ local HotkeyIcons = {
     SPACE = {file = "SPACE.png", ratio = 1, rightCoord = 1, tint = true},
     ERROR = {file = "ERROR.png", ratio = 1, rightCoord = 1},
     DISABLED = {file = "DISABLED.png", ratio = 1, rightCoord = 1},
+    MiddleButton = {file = "Mouse-Middle.png", ratio = 1, rightCoord = 1, tint = true},
 
     XBOX_PADLSHOULDER = {file = "HotkeyBackground-LB.png", themed = true, text = "LB", ratio = 1.5, rightCoord = 0.75, noBackground = true, useFrameSize = true, trilinear = true},
     XBOX_PADRSHOULDER = {file = "HotkeyBackground-RB.png", themed = true, text = "RB", ratio = 1.5, rightCoord = 0.75, noBackground = true, useFrameSize = true, trilinear = true},
@@ -1148,6 +1149,10 @@ function DUIDialogHotkeyFrameMixin:SetKey(key)
             end
         else
             self.Icon:Hide();
+            local mouseButtonText = BindingUtil:GetMouseButtonText(key);
+            if mouseButtonText then
+                key = mouseButtonText;
+            end
             self.KeyName:SetText(key);
             self.KeyName:Show();
             self.Background:Show();

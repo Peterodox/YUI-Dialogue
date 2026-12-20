@@ -165,14 +165,18 @@ function BindingUtil:LoadBindings(userInput)
 end
 
 do --Bind a mouse button
+    local MOUSE_ICON = "|TInterface/AddOns/DialogueUI/Art/Keys/Mouse.png:0:0.75:0:0:32:32:6:26:2:30:%s:%s:%s|t";
+
+    ---Convert the button name like Button4 into Mouse Icon + number 4
+    ---@return string? mouseButtonText Mouse Icon + Number
     function BindingUtil:GetMouseButtonText(mouseButton)
-        -- Temp
         if mouseButton == "MiddleButton" then
-            return 3;
+            return "3"; -- This will not be used. We use a texture instead of escape sequnce.
         else
             local index = string.match(mouseButton, "Button(%d+)");
             if index then
-                return index;
+                local icon = MOUSE_ICON:format(179, 179, 179);
+                return icon.." "..index;
             end
         end
     end
