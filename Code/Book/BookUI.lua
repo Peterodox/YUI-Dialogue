@@ -1478,6 +1478,7 @@ do  --Main UI
 
     function DUIBookUIMixin:OnEvent(event, ...)
         if event == "GLOBAL_MOUSE_DOWN" then
+            if BindingUtil:IsChangingKeybinding() then return; end
             local button = ...;
             self:OnKeyDown(button, nil, true);
         end

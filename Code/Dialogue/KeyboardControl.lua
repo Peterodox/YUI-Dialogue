@@ -120,6 +120,7 @@ function KeyboardControl:OnEvent(event, ...)
     elseif event == "UPDATE_BINDINGS" then
         self.bindingDirty = true;
     elseif event == "GLOBAL_MOUSE_DOWN" then
+        if BindingUtil:IsChangingKeybinding() then return; end
         local button = ...;
         local action = BindingUtil:GetActiveKeyAction(button);
         if action then

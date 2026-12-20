@@ -2,7 +2,7 @@ local _, addon = ...
 local L = addon.L;
 local ThemeUtil = addon.ThemeUtil;
 local CallbackRegistry = addon.CallbackRegistry;
-local BindingUtil = addon.BindingUtil; ---@type DUIBindingUtil
+local BindingUtil = addon.BindingUtil; ---@class DUIBindingUtil
 local InCombatLockdown = InCombatLockdown;
 local pairs = pairs;
 
@@ -97,6 +97,11 @@ do
             KeybindListener:OnHide();
         end
     end);
+
+    ---Return true if player is changing custom bindings in Settings UI.
+    function BindingUtil:IsChangingKeybinding()
+        return KeybindListener.active;
+    end
 end
 
 
