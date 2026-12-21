@@ -2,7 +2,8 @@ local _, addon = ...
 local L = addon.L;
 local ThemeUtil = addon.ThemeUtil;
 local CallbackRegistry = addon.CallbackRegistry;
-local BindingUtil = addon.BindingUtil;
+local BindingUtil = addon.BindingUtil; ---@class DUIBindingUtil
+local FontUtil = addon.FontUtil; ---@type DUIFontUtil
 local InCombatLockdown = InCombatLockdown;
 local pairs = pairs;
 
@@ -60,8 +61,12 @@ do
     end
     KeybindListener:SetScript("OnHide", KeybindListener.OnHide);
 
-    function KeybindListener:OnEvent(event)
+    function KeybindListener:OnEvent(event, ...)
         if event == "GLOBAL_MOUSE_DOWN" then
+            if self.owner and self.owner:IsMouseMotionFocus() and BindingUtil:IsMouseButtonValidForBinding(...) then
+                self:TrySaveBindingKey(...);
+                return;
+            end
             if self.owner and not self.owner:IsMouseMotionFocus() then
                 self:Hide();
             end
@@ -74,15 +79,17 @@ do
     function KeybindListener:OnKeyDown(key, down)
         if BindingUtil:IsKeyInvalid(key) then
             self:Hide();
-            return
+            return;
         end
+        self:TrySaveBindingKey(key);
+    end
 
+    function KeybindListener:TrySaveBindingKey(key)
         if self.owner then
             if self.owner.dbKey then
                 BindingUtil:CheckAndSetBindingKey(self.owner.dbKey, key, true);
             end
         end
-
         self:Hide();
     end
 
@@ -91,6 +98,11 @@ do
             KeybindListener:OnHide();
         end
     end);
+
+    ---Return true if player is changing custom bindings in Settings UI.
+    function BindingUtil:IsChangingKeybinding()
+        return KeybindListener.active;
+    end
 end
 
 
@@ -185,8 +197,10 @@ do
         end
     end
 
-    function DUIDialogSettingsKeybindingMixin:OnMouseDown()
-        self.ValueText:SetPoint("CENTER", self, "CENTER", 0, 1);
+    function DUIDialogSettingsKeybindingMixin:OnMouseDown(button)
+        if button == "LeftButton" or button == "RightButton" then
+            self.ValueText:SetPoint("CENTER", self, "CENTER", 0, 1);
+        end
     end
 
     function DUIDialogSettingsKeybindingMixin:OnMouseUp()
@@ -219,7 +233,8 @@ do
 
     function DUIDialogSettingsKeybindingMixin:Update()
         if self.dbKey then
-            self.ValueText:SetText(BindingUtil:GetBindingKey(self.dbKey));
+            local keyName = BindingUtil:GetLocalizedBindingKeyName(self.dbKey);
+            FontUtil:SetAutoScalingText(self.ValueText, keyName);
         end
     end
 end

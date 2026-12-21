@@ -362,6 +362,7 @@ L["Action Option6"] = "Option 6";
 L["Action Option7"] = "Option 7";
 L["Action Option8"] = "Option 8";
 L["Action Option9"] = "Option 9";
+L["Mouse Button Already Bound Warning Format"] = "This button is already bound to \"%s\", which could be triggered if the click lands outside the UI.";
 
 --Tutorial
 L["Tutorial Settings Hotkey"] = "Press [KEY:PC:F1] to toggle Settings";     --Shown when interacting with an NPC with this addon for the first time

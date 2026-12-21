@@ -386,9 +386,9 @@ local function ValueTextFormatter_PrimaryControlKey(arrowOptionButton, dbValue)
     end
 
     local fontString = arrowOptionButton.ValueText;
-    local hotkeyWidth = f:GetWidth();
-    f:SetKey(key or "ERROR");
     fontString:SetText(keyDesc);
+    f:SetKey(key or "ERROR");
+    local hotkeyWidth = f:GetWidth();
 
     local widgetWidth = hotkeyWidth + HOTKEYFRAME_VALUETEXT_GAP;
     fontString:ClearAllPoints();

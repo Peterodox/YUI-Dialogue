@@ -7,6 +7,7 @@ local _, addon = ...
 local API = addon.API;
 local L = addon.L;
 local GetDBValue = addon.GetDBValue;
+---@class DUIFontUtil
 local FontUtil = {};
 addon.FontUtil = FontUtil;
 
@@ -271,6 +272,10 @@ do  --Auto Downsize Font To Fit Into Region (Derivative of AutoScalingFontString
         end
     end
 
+    ---Try scaling down the long text to fit into an area.
+    ---@param fontString FontString
+    ---@param text string?
+    ---@param minLineHeight number? Default to 9
     function FontUtil:SetAutoScalingText(fontString, text, minLineHeight)
         AutoScalingFontStringMixin:SetText(fontString, text, minLineHeight)
     end

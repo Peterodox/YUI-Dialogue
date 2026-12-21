@@ -5,6 +5,7 @@ local CallbackRegistry = addon.CallbackRegistry;
 local pairs = pairs;
 local DB_Bindings;
 
+---@class DUIBindingUtil
 local BindingUtil = {};
 addon.BindingUtil = BindingUtil;
 
@@ -105,7 +106,8 @@ function BindingUtil:CheckAndSetBindingKey(action, newKey, override)
     end
 
     if result == SetBindingResult.Success then
-        self:LoadBindings();
+        local userInput = true; -- This function is always called manually
+        self:LoadBindings(userInput);
     end
 
     return result
@@ -124,7 +126,7 @@ function BindingUtil:RemapActions()
     end
 end
 
-function BindingUtil:LoadBindings()
+function BindingUtil:LoadBindings(userInput)
     self.KeyToAction = {};
     self.ActionToKey = {};
 
@@ -159,14 +161,83 @@ function BindingUtil:LoadBindings()
     end
 
     BindingUtil:RemapActions();
-    self:UpdateSettings();
+    self:UpdateSettings(userInput);
+end
+
+do --Bind a mouse button
+    local MOUSE_ICON = "|TInterface/AddOns/DialogueUI/Art/Keys/Mouse.png:0:0.75:0:0:32:32:6:26:2:30:%s:%s:%s|t";
+
+    function BindingUtil:RemapMouseButton(mouseButton)
+        if mouseButton == "MiddleButton" then
+            return "Button3";
+        end
+        return mouseButton;
+    end
+
+    ---Convert the button name like Button4 into Mouse Icon + number 4
+    ---@return string? mouseButtonText Mouse Icon + Number
+    function BindingUtil:GetMouseButtonText(mouseButton)
+        if mouseButton then
+            mouseButton = string.upper(mouseButton);
+            if mouseButton == "MIDDLEBUTTON" then
+                return "3"; -- This will not be used. We use a texture instead of escape sequnce.
+            else
+                local index = string.match(mouseButton, "BUTTON(%d+)");
+                if index then
+                    local icon = MOUSE_ICON:format(179, 179, 179);
+                    return icon.." "..index;
+                end
+            end
+        end
+    end
+
+    function BindingUtil:IsMouseButtonValidForBinding(mouseButton)
+        return mouseButton and mouseButton ~= "LeftButton" and mouseButton ~= "RightButton" and self:GetMouseButtonText(mouseButton);
+    end
+
+    ---Convert "ButtonX" into localized "Mouse Button X". 
+    ---@param action string Such as "Confirm", "Settings", "TTS"
+    ---@return string? keyName
+    function BindingUtil:GetLocalizedBindingKeyName(action)
+        local key = self.ActionToKey[action];
+        if key then
+            if string.match(key, "Button") then
+                if key == "MiddleButton" then
+                    key = "Button3";
+                end
+                local upperKey = string.upper(key);
+                if _G["KEY_"..upperKey] then
+                    return _G["KEY_"..upperKey];
+                end
+            end
+            return key;
+        end
+    end
+
+    ---We can't consume a mouse click like OnKeyDown (unless the user clicks on our UI),
+    ---so clicking a mouse button might trigger the action already bound in WoW.
+    ---While we don't prohibit the user from setting a used mouse button as a DUI custom binding,
+    ---we need to alert them in the settings.
+    function BindingUtil:GetExistingActionForMouseButton(mouseButton)
+        if mouseButton and string.find(mouseButton, "Button") then
+            mouseButton = self:RemapMouseButton(mouseButton);
+            local action = C_KeyBindings.GetBindingByKey(mouseButton);
+            if action then
+                if _G["BINDING_NAME_"..action] then
+                    return _G["BINDING_NAME_"..action];
+                else
+                    return action;
+                end
+            end
+        end
+    end
 end
 
 do  --Control Used in KeyboardControl.lua
     local ActiveKeyActions = {};
     local ActiveActionKeys = {};
 
-    function BindingUtil:UpdateSettings()
+    function BindingUtil:UpdateSettings(userInput)
         ActiveKeyActions = {};
         ActiveActionKeys = {};
 
@@ -194,7 +265,7 @@ do  --Control Used in KeyboardControl.lua
             end
         end
 
-        CallbackRegistry:Trigger("CustomBindingChanged");
+        CallbackRegistry:Trigger("CustomBindingChanged", 1, userInput); -- second param is irrelevant
     end
 
     function BindingUtil:GetActiveKeyAction(key)
@@ -208,11 +279,18 @@ do  --Control Used in KeyboardControl.lua
     end
 
     function BindingUtil:GetActionTooltip(action)
-        local key = self:GetActiveActionKey(action);
-        if key then
-            return L["Bound To"]..key
+        local rawKey = self:GetBindingKey(action);
+        if rawKey then
+            local keyName = self:GetLocalizedBindingKeyName(action);
+            local tooltip = L["Bound To"]..keyName;
+            local conflictAction = self:GetExistingActionForMouseButton(rawKey);
+            if conflictAction then
+                local warningLine = addon.ThemeUtil:PrependWarningIcon( string.format(L["Mouse Button Already Bound Warning Format"], conflictAction) );
+                tooltip = tooltip.."\n\n"..warningLine;
+            end
+            return tooltip;
         else
-            return L["Not Bound"]
+            return L["Not Bound"];
         end
     end
 
@@ -231,8 +309,8 @@ end
 CallbackRegistry:Register("ADDON_LOADED", DialogueUI_Loaded);
 
 
-local function Settings_UseCustomBindings(dbValue)
-    BindingUtil:LoadBindings();
+local function Settings_UseCustomBindings(dbValue, userInput)
+    BindingUtil:LoadBindings(userInput);
 end
 CallbackRegistry:Register("SettingChanged.UseCustomBindings", Settings_UseCustomBindings);
 CallbackRegistry:Register("SettingChanged.PrimaryControlKey", Settings_UseCustomBindings);

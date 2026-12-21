@@ -5,7 +5,7 @@ local BookComponent = addon.BookComponent;
 local GetDBBool = addon.GetDBBool;
 local CallbackRegistry = addon.CallbackRegistry;
 local TTSUtil = addon.TTSUtil;
-local BindingUtil = addon.BindingUtil;
+local BindingUtil = addon.BindingUtil; ---@type DUIBindingUtil
 local SwipeEmulator = addon.SwipeEmulator;
 local FadeHelper = addon.UIParentFadeHelper;
 local Round = API.Round;
@@ -1476,6 +1476,14 @@ do  --Main UI
         FadeHelper:FadeInUI(self);
     end
 
+    function DUIBookUIMixin:OnEvent(event, ...)
+        if event == "GLOBAL_MOUSE_DOWN" then
+            if BindingUtil:IsChangingKeybinding() then return; end
+            local button = ...;
+            self:OnKeyDown(button, nil, true);
+        end
+    end
+
     function DUIBookUIMixin:OnMouseUp(button)
         if button == "LeftButton" then
             if GetDBBool("TTSEnabled") and GetDBBool("BookTTSClickToRead") and (not SwipeEmulator:ShouldConsumeClick()) then
@@ -1729,16 +1737,18 @@ do  --Keyboard Control, In Combat Behavior
             self:SetScript("OnGamePadButtonDown", self.OnGamePadButtonDown);
             self:SetScript("OnGamePadButtonUp", self.OnGamePadButtonUp);
             self:EnableGamePadStick(true);
+            self:RegisterEvent("GLOBAL_MOUSE_DOWN");
         else
             self:SetScript("OnKeyDown", nil);
             self:SetScript("OnGamePadStick", nil);
             self:SetScript("OnGamePadButtonDown", nil);
             self:SetScript("OnGamePadButtonUp", nil);
             self:EnableGamePadStick(false);
+            self:UnregisterEvent("GLOBAL_MOUSE_DOWN");
         end
     end
 
-    function DUIBookUIMixin:OnKeyDown(key)
+    function DUIBookUIMixin:OnKeyDown(key, fromGamePad, fromMouseButton)
         local valid = false;
 
         if key == "ESCAPE" then
@@ -1748,13 +1758,18 @@ do  --Keyboard Control, In Combat Behavior
             else
                 self:Hide();
             end
-        elseif key == "F1" then
-            valid = true;
-            addon.SettingsUI:ToggleUI();
-        elseif BindingUtil:GetActiveKeyAction(key) == "TTS" and (not IsModifierKeyDown()) and GetDBBool("TTSEnabled") and GetDBBool("TTSUseHotkey") then
-            valid = true;
-            addon.TTSUtil:ToggleSpeaking("book");
         else
+            local action = BindingUtil:GetActiveKeyAction(key);
+            if action == "Settings" then
+                valid = true;
+                addon.SettingsUI:ToggleUI();
+            elseif action == "TTS" and (not IsModifierKeyDown()) and GetDBBool("TTSEnabled") and GetDBBool("TTSUseHotkey") then
+                valid = true;
+                addon.TTSUtil:ToggleSpeaking("book");
+            end
+        end
+
+        if not valid then
             local action = GetBindingAction(key);
             if action == "OPENALLBAGS" or action == "TOGGLEBACKPACK" then
                 valid = true;
@@ -1764,7 +1779,7 @@ do  --Keyboard Control, In Combat Behavior
 
         if InCombatLockdown() then
             self:Hide();
-        else
+        elseif not fromMouseButton then
             self:SetPropagateKeyboardInput(not valid);
         end
     end
