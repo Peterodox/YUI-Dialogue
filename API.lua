@@ -3110,7 +3110,17 @@ do  -- Keybindings
                 end
             end
 
-            if not key then
+            if key then
+                -- "GetBindingKey" returns all-caps, but in OnClick/GLOBAL_MOUSE_DOWN, only the first character is capped.
+                if key == "BUTTON3" then
+                    key = "MiddleButton";
+                else
+                    local mouseButtonIndex = string.match(key, "BUTTON(%d+)");
+                    if mouseButtonIndex then
+                        key = "Button"..mouseButtonIndex;
+                    end
+                end
+            else
                 errorText = L["Cannot Use Key Combination"];
             end
         else
