@@ -362,6 +362,7 @@ L["Action Option6"] = "对话选项 6";
 L["Action Option7"] = "对话选项 7";
 L["Action Option8"] = "对话选项 8";
 L["Action Option9"] = "对话选项 9";
+L["Mouse Button Already Bound Warning Format"] = "此鼠标按键已与“%s”绑定。在Dialogue UI界面外按下此按键可能会触发该动作。";
 
 --Tutorial
 L["Tutorial Settings Hotkey"] = "按下 [KEY:PC:F1] 来打开或关闭设置";

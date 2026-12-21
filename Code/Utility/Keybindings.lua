@@ -213,6 +213,24 @@ do --Bind a mouse button
             return key;
         end
     end
+
+    ---We can't consume a mouse click like OnKeyDown (unless the user clicks on our UI),
+    ---so clicking a mouse button might trigger the action already bound in WoW.
+    ---While we don't prohibit the user from setting a used mouse button as a DUI custom binding,
+    ---we need to alert them in the settings.
+    function BindingUtil:GetExistingActionForMouseButton(mouseButton)
+        if mouseButton and string.find(mouseButton, "Button") then
+            mouseButton = self:RemapMouseButton(mouseButton);
+            local action = C_KeyBindings.GetBindingByKey(mouseButton);
+            if action then
+                if _G["BINDING_NAME_"..action] then
+                    return _G["BINDING_NAME_"..action];
+                else
+                    return action;
+                end
+            end
+        end
+    end
 end
 
 do  --Control Used in KeyboardControl.lua
@@ -261,11 +279,18 @@ do  --Control Used in KeyboardControl.lua
     end
 
     function BindingUtil:GetActionTooltip(action)
-        local key = self:GetActiveActionKey(action);
-        if key then
-            return L["Bound To"]..key
+        local rawKey = self:GetBindingKey(action);
+        if rawKey then
+            local keyName = self:GetLocalizedBindingKeyName(action);
+            local tooltip = L["Bound To"]..keyName;
+            local conflictAction = self:GetExistingActionForMouseButton(rawKey);
+            if conflictAction then
+                local warningLine = addon.ThemeUtil:PrependWarningIcon( string.format(L["Mouse Button Already Bound Warning Format"], conflictAction) );
+                tooltip = tooltip.."\n\n"..warningLine;
+            end
+            return tooltip;
         else
-            return L["Not Bound"]
+            return L["Not Bound"];
         end
     end
 
