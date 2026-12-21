@@ -3,6 +3,7 @@ local L = addon.L;
 local ThemeUtil = addon.ThemeUtil;
 local CallbackRegistry = addon.CallbackRegistry;
 local BindingUtil = addon.BindingUtil; ---@class DUIBindingUtil
+local FontUtil = addon.FontUtil; ---@type DUIFontUtil
 local InCombatLockdown = InCombatLockdown;
 local pairs = pairs;
 
@@ -232,7 +233,8 @@ do
 
     function DUIDialogSettingsKeybindingMixin:Update()
         if self.dbKey then
-            self.ValueText:SetText(BindingUtil:GetBindingKey(self.dbKey));
+            local keyName = BindingUtil:GetLocalizedBindingKeyName(self.dbKey);
+            FontUtil:SetAutoScalingText(self.ValueText, keyName);
         end
     end
 end

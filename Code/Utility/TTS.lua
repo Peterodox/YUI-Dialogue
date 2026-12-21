@@ -455,7 +455,7 @@ do  --TTS Play Button
 
         local titleText = L["TTS"];
         if GetDBBool("TTSUseHotkey") then
-            local key = addon.BindingUtil:GetActiveActionKey("TTS");
+            local key = addon.BindingUtil:GetLocalizedBindingKeyName("TTS");
             if key then
                 titleText = titleText .. string.format(" |cffffd100(%s)", key);
             end

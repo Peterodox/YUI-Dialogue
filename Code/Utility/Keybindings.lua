@@ -167,22 +167,51 @@ end
 do --Bind a mouse button
     local MOUSE_ICON = "|TInterface/AddOns/DialogueUI/Art/Keys/Mouse.png:0:0.75:0:0:32:32:6:26:2:30:%s:%s:%s|t";
 
+    function BindingUtil:RemapMouseButton(mouseButton)
+        if mouseButton == "MiddleButton" then
+            return "Button3";
+        end
+        return mouseButton;
+    end
+
     ---Convert the button name like Button4 into Mouse Icon + number 4
     ---@return string? mouseButtonText Mouse Icon + Number
     function BindingUtil:GetMouseButtonText(mouseButton)
-        if mouseButton == "MiddleButton" then
-            return "3"; -- This will not be used. We use a texture instead of escape sequnce.
-        else
-            local index = string.match(mouseButton, "Button(%d+)");
-            if index then
-                local icon = MOUSE_ICON:format(179, 179, 179);
-                return icon.." "..index;
+        if mouseButton then
+            mouseButton = string.upper(mouseButton);
+            if mouseButton == "MIDDLEBUTTON" then
+                return "3"; -- This will not be used. We use a texture instead of escape sequnce.
+            else
+                local index = string.match(mouseButton, "BUTTON(%d+)");
+                if index then
+                    local icon = MOUSE_ICON:format(179, 179, 179);
+                    return icon.." "..index;
+                end
             end
         end
     end
 
     function BindingUtil:IsMouseButtonValidForBinding(mouseButton)
         return mouseButton and mouseButton ~= "LeftButton" and mouseButton ~= "RightButton" and self:GetMouseButtonText(mouseButton);
+    end
+
+    ---Convert "ButtonX" into localized "Mouse Button X". 
+    ---@param action string Such as "Confirm", "Settings", "TTS"
+    ---@return string? keyName
+    function BindingUtil:GetLocalizedBindingKeyName(action)
+        local key = self.ActionToKey[action];
+        if key then
+            if string.match(key, "Button") then
+                if key == "MiddleButton" then
+                    key = "Button3";
+                end
+                local upperKey = string.upper(key);
+                if _G["KEY_"..upperKey] then
+                    return _G["KEY_"..upperKey];
+                end
+            end
+            return key;
+        end
     end
 end
 
