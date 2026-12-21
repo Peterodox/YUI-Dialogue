@@ -150,6 +150,11 @@ do  --HeaderWidgetManger
         end
     end
 
+    function HeaderWidgetManger:AddGenericLabel(widgetType, label)
+        local f = self.buttonPool:Acquire();
+        f:SetGenericLabel(widgetType, label);
+    end
+
     function HeaderWidgetManger:OnFontSizeChanged()
         --Unused. We reload the QuestDetail after font change
         if self.parent and self.parent:IsShown() then
@@ -221,6 +226,16 @@ do  --HeaderWidgetManger
             end
         else
             needRequery = true;
+        end
+
+        -- Retail doesn't show (Elite) in quest log.
+        -- This API is not in Classic 2026/12/21
+        if (not addon.IS_RETAIL) and C_QuestLog.IsEliteQuest and C_QuestLog.IsEliteQuest(questID) then
+            local widgetType = "EliteQuest";
+            if not self:DoesWidgetExist(widgetType) then
+                self:AddGenericLabel(widgetType, ELITE);
+                anyChange = true;
+            end
         end
 
         if needRequery and not isRequery then
@@ -528,5 +543,13 @@ do  --ButtonMixin
         self:SetText(label);
         self:SetClickable(false);
         self.onEnterFunc = QuestDifficulty_OnEnter;
+    end
+
+    ---@param widgetType string
+    ---@param label string
+    function ButtonMixin:SetGenericLabel(widgetType, label)
+        self.type = widgetType;
+        self:SetText(label);
+        self:SetClickable(false);
     end
 end
