@@ -822,6 +822,7 @@ local Schematic = { --Scheme
             {type = "Checkbox", name = L["Press Tab To Select Reward"], description = L["Press Tab To Select Reward Desc"], dbKey = "CycleRewardHotkeyEnabled", requiredParentValueAnd = {InputDevice = 1}},
             {type = "Checkbox", name = L["Disable Hotkey For Teleport"], description = L["Disable Hotkey For Teleport Desc"], dbKey = "DisableHotkeyForTeleport", requiredParentValueAnd = {InputDevice = 1}},
             {type = "Checkbox", name =L["GamePad Click First Object"], description = L["GamePad Click First Object Desc"], dbKey = "GamePadClickFirstObject", requiredParentValueAnd = {InputDevice = {2, 3, 4}}},
+            {type = "Checkbox", name = L["GamePad Start Closes UI"], description = L["GamePad Start Closes UI Desc"], dbKey = "GamePadStartClosesUI", requiredParentValueAnd = {InputDevice = {2, 3, 4}}},
 
             {type = "Subheader", name = L["Quest"]},
             {type = "Checkbox", name = L["Press Button To Scroll Down"], description = L["Press Button To Scroll Down Desc"], dbKey = "ScrollDownThenAcceptQuest"},
@@ -2524,7 +2525,9 @@ do  --Create an entrance to settings in Blizzard addon settings window
                     Text:SetText(L["Instruction Open Settings No Keybind"]);
                 end
             else
-                if C_CVar.GetCVarBool("GamePadEnable") then
+                if C_CVar.GetCVarBool("GamePadEnable") and addon.GetDBBool("GamePadStartClosesUI") then
+                    Text:SetText(L["Instruction Open Settings Console Swapped"]);
+                elseif C_CVar.GetCVarBool("GamePadEnable") then
                     Text:SetText(L["Instruction Open Settings Console"]);
                 else
                     Text:SetText(L["Instruction Open Settings"]);

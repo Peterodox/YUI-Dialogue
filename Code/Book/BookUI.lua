@@ -1811,10 +1811,13 @@ do  --Keyboard Control, In Combat Behavior
                 valid = true;
                 self:ScrollToNearNextPage();
             end
-        elseif button == "PADMENU" or button == "PADFORWARD" then
+        elseif (button == "PADMENU" or button == "PADFORWARD") and not GetDBBool("GamePadStartClosesUI") then
             valid = true;
             addon.SettingsUI:ToggleUI();
-        elseif button == "PADBACK" or button == "PAD2" then
+        elseif button == "PADBACK" and GetDBBool("GamePadStartClosesUI") then
+            valid = true;
+            addon.SettingsUI:ToggleUI();
+        elseif button == "PADBACK" or button == "PAD2" or button == "PADMENU" or button == "PADFORWARD" then
             valid = true;
             if addon.Clipboard:CloseIfShown() then
 
