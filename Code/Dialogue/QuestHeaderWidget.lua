@@ -200,7 +200,7 @@ do  --HeaderWidgetManger
         self:OnHide();
         self.questID = questID;
 
-        local needRequery;
+        local needRequery = not HaveQuestData(questID);
         local anyChange;
 
         if (not self:DoesWidgetExist("Account")) and API.IsAccountQuest(questID) then
