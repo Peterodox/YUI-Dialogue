@@ -1041,7 +1041,9 @@ HotkeyIcons.XBOX_Shift = HotkeyIcons.XBOX_PAD4;
 
 HotkeyIcons.PS_Esc = HotkeyIcons.PS_PAD2;
 HotkeyIcons.PS_Shift = HotkeyIcons.PS_PAD4;
+
 HotkeyIcons.BUTTON3 = HotkeyIcons.MIDDLEBUTTON;
+HotkeyIcons.MiddleButton = HotkeyIcons.MIDDLEBUTTON;
 
 HotkeyIcons.SWITCH_Esc = HotkeyIcons.SWITCH_PAD2;
 HotkeyIcons.SWITCH_Shift = HotkeyIcons.SWITCH_PAD4;
@@ -1111,7 +1113,6 @@ function DUIDialogHotkeyFrameMixin:SetKey(key)
     if key and not (key == "DISABLED" and not self.showDisabledKey) then
         local height = self.baseHeight;
         local width;
-        key = string.upper(key);
         if HotkeyIcons[key] then
             local iconData = HotkeyIcons[key];
             local filterMode = (iconData.trilinear and "TRILINEAR") or "LINEAR";
