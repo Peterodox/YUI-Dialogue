@@ -1460,8 +1460,8 @@ do  -- Quest
 
 
     --QuestTag
-    local GetQuestTagInfo = C_QuestLog.GetQuestTagInfo or AlwaysFalse;
-    local QUEST_TAG_NAME = {
+    local GetQuestTagInfo = C_QuestLog.GetQuestTagInfo or GetQuestTagInfo or AlwaysNil;
+    local QuestTagNameAndIcon = {
         --Also: Enum.QuestTagType
         [Enum.QuestTag.Dungeon] = {L["Quest Type Dungeon"], "QuestTag-Dungeon.png"},
         [Enum.QuestTag.Raid] = {L["Quest Type Raid"], "QuestTag-Raid.png"},
@@ -1471,21 +1471,46 @@ do  -- Quest
         [271] = {L["Quest Type Covenant Calling"]},
     };
 
+    local ImportantQuestTag = {
+        [41] = CALENDAR_TYPE_PVP, -- PvP (WoW didn't flag every PvP quest as PvP)
+        [62] = RAID, -- Raid
+        [81] = CALENDAR_TYPE_DUNGEON, -- Dungeon
+        [88] = RAID, -- Raid10
+        [89] = RAID, -- Raid25
+    };
+
+    if addon.IS_FOREVER then
+        -- Forever shows this in (Elite)
+        ImportantQuestTag[1] = ELITE;
+    end
+
+    ---This text is displayed on the right side of a quest button.
+    ---@return number? tagID
+    ---@return string? overrideTagName
     local function GetQuestTag(questID)
-        local info = GetQuestTagInfo(questID);
-        if info and info.tagID then
-            return info.tagID
+        local arg1 = GetQuestTagInfo(questID);
+        if arg1 then
+            local tagID;
+            -- Modern returns table
+            if type(arg1) == "table" then
+                tagID = arg1.tagID;
+            else
+                tagID = arg1;
+            end
+            if tagID and ImportantQuestTag[tagID] then
+                return tagID, ImportantQuestTag[tagID];
+            end
         end
     end
     API.GetQuestTag = GetQuestTag;
 
     local function GetQuestTagNameIcon(tagID)
-        if QUEST_TAG_NAME[tagID] then
-            local icon = QUEST_TAG_NAME[tagID][2];
+        if QuestTagNameAndIcon[tagID] then
+            local icon = QuestTagNameAndIcon[tagID][2];
             if icon then
                 icon = ICON_PATH..icon;
             end
-            return QUEST_TAG_NAME[tagID][1], icon
+            return QuestTagNameAndIcon[tagID][1], icon
         end
     end
     API.GetQuestTagNameIcon = GetQuestTagNameIcon;

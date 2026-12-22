@@ -475,6 +475,15 @@ function DUIDialogOptionButtonMixin:SetQuestTypeText(questInfo)
         end
     end
 
+    local _, questTagName = API.GetQuestTag(questInfo.questID);
+    if questTagName then
+        if typeText then
+            typeText = string.join(PLAYER_LIST_DELIMITER or ", ", typeText, questTagName);
+        else
+            typeText = questTagName;
+        end
+    end
+
     if typeText then
         if not self.hasQuestType then
             local questTypeFrame = addon.DialogueUI.questTypeFramePool:Acquire();
