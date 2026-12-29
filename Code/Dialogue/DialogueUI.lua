@@ -850,15 +850,6 @@ function DUIDialogBaseMixin:UpdateQuestTitle(method)
             HeaderWidgetManger:AddCampaign(campaignInfo.name, campaignID)
         end
     else
-        local questTagID = API.GetQuestTag(questID);
-        if questTagID then
-            --print("questTagID", questTagID) --debug
-            local tagName, tagIcon = API.GetQuestTagNameIcon(questTagID);
-            if tagName then
-                HeaderWidgetManger:AddQuestTag(tagName, tagIcon);
-            end
-        end
-
         local isRecurring, seconds = API.GetRecurringQuestTimeLeft(questID);
         if isRecurring and seconds then
             HeaderWidgetManger:AddQuestRemainingTime(seconds);
