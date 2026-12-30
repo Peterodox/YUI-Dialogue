@@ -691,6 +691,24 @@ function FadeHelper:ShowUIParentInstantly()
 end
 CallbackRegistry:Register("PlayerInteraction.ShowUI", "ShowUIParentInstantly", FadeHelper);  --For Classic
 
+
+--[[
+local HideUIPrecall;
+-- For some reason, our way of hiding UI triggers 1 error to the "You have unspent Talent points" HelpTip only on Forever,
+-- So we hide it before hiding the UI.
+-- Not implemented because it taints HelpTip.framePool then other systems.
+if addon.IS_FOREVER then
+    HideUIPrecall = function()
+        if C_ClassTalents.HasUnspentTalentPoints() then
+            HelpTip:ForceHideAll(); -- HelpTip:HideAll(UIParent)
+        end
+    end
+else
+    HideUIPrecall = function() end
+end
+-]]
+
+
 function FadeHelper:HideUIParentInstantly()
     self:SetScript("OnUpdate", nil);
     self.t = 0;
@@ -699,6 +717,7 @@ function FadeHelper:HideUIParentInstantly()
     if not InCombatLockdown() then
         self.fadeDelta = -1;
         UIParent:SetAlpha(1);
+        --HideUIPrecall();
         SetGameUIShown(false);
         if HIDE_UI and HIDE_SPARKLES then
             self.t = 2;
