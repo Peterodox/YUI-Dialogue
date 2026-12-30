@@ -1,5 +1,5 @@
-local VERSION_TEXT = "v1.0.7-e";
-local VERSION_DATE = 1797800000;
+local VERSION_TEXT = "v1.0.7-f";
+local VERSION_DATE = 1798600000;
 
 
 local addonName, addon = ...

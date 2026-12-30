@@ -1,5 +1,5 @@
 ## Interface: 120200, 120107, 50504, 20506, 11509, 16002, 16001
-## Version: 1.0.7 e
+## Version: 1.0.7 f
 
 ## Title: Dialogue UI
 ## Notes: Quest Dialogue UI
