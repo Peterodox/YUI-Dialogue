@@ -133,7 +133,8 @@ function QuickSlotManager:OnItemLooted(itemLink)
 
     local shouldAddItem = itemClassification and SupportedItemTypes[itemClassification];
     if itemClassification == "equipment" then
-        shouldAddItem = addon.ItemEvaluator:IsUpgrade(itemLink);
+        local itemID = C_Item.GetItemIDForItemInfo(itemLink);
+        shouldAddItem = itemID and C_PlayerInfo.CanUseItem(itemID) and addon.ItemEvaluator:IsUpgrade(itemLink);
     end
 
     if shouldAddItem then
