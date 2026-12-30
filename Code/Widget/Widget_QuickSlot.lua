@@ -121,6 +121,21 @@ function QuickSlotManager:AddItemButtonByType(itemClassification, itemLink)
     return success
 end
 
+-- Don't show popup if the new item is one hand and player is using a 2-h weapon.
+---@return boolean? conflicting
+local function DoesWeaponSlotConflict(itemID)
+    local _, _, _, itemEquipLoc, _, classID, subClassID = C_Item.GetItemInfoInstant(itemID);
+    if classID == 2 or (classID == 4 and subClassID == 6) or itemEquipLoc == "INVTYPE_HOLDABLE" then
+        local equippedItem = GetInventoryItemID("player", 16);
+        if equippedItem then
+            local _, _, _, equippedItemEquipLoc = C_Item.GetItemInfoInstant(equippedItem);
+            if equippedItemEquipLoc == "INVTYPE_2HWEAPON" and itemEquipLoc ~= "INVTYPE_2HWEAPON" then
+                return true;
+            end
+        end
+    end
+end
+
 function QuickSlotManager:OnItemLooted(itemLink)
     --Fired after CHAT_MSG_LOOT, but the item may have not been pushed into the bags yet
 
@@ -135,6 +150,9 @@ function QuickSlotManager:OnItemLooted(itemLink)
     if itemClassification == "equipment" then
         local itemID = C_Item.GetItemIDForItemInfo(itemLink);
         shouldAddItem = itemID and C_PlayerInfo.CanUseItem(itemID) and addon.ItemEvaluator:IsUpgrade(itemLink);
+        if shouldAddItem and DoesWeaponSlotConflict(itemID) then
+            shouldAddItem = false;
+        end
     end
 
     if shouldAddItem then
