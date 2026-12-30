@@ -102,13 +102,32 @@ local AutoSelectGossip = {
     [139585] = 1,           --Minchi (Delve)
 };
 
-local function IsAutoSelectOption(gossipOptionID, onlyOption)
+local isInDelve = false;
+local pauseUpdateDelveState = false;
+
+local IS_RETAIL = addon.IS_RETAIL;
+local IsPartyWalkIn = IS_RETAIL and C_PartyInfo.IsPartyWalkIn;
+
+local function IsAutoSelectOption(gossipOptionID, onlyOption, gossipOption)
     if gossipOptionID then
         if AutoSelectGossip[gossipOptionID] == true then
             return true
         end
         if onlyOption then
-            return AutoSelectGossip[gossipOptionID] == 1
+            -- If in delve & gossip is flagged as quest & being the only choice
+            if IS_RETAIL and gossipOption.flags == 1 then
+                if not pauseUpdateDelveState then
+                    pauseUpdateDelveState = true;
+                    isInDelve = IsPartyWalkIn();
+                    C_Timer.After(1, function()
+                        pauseUpdateDelveState = false;
+                    end);
+                end
+                if isInDelve then
+                    return true;
+                end
+            end
+            return AutoSelectGossip[gossipOptionID] == 1;
         end
     end
     return false

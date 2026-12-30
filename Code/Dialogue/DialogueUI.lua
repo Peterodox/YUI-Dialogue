@@ -1217,7 +1217,7 @@ local function HandleAutoSelect(options, activeQuests, availableQuests, anyOptio
             return true
         end
 
-        if autoSelectGossip and IsAutoSelectOption(options[1].gossipOptionID, true) then
+        if autoSelectGossip and IsAutoSelectOption(options[1].gossipOptionID, true, options[1]) then
             C_GossipInfo.SelectOption(options[1].gossipOptionID);
             API.PrintMessage(L["Auto Select"], options[1].name);
             return true
@@ -1226,7 +1226,7 @@ local function HandleAutoSelect(options, activeQuests, availableQuests, anyOptio
 
     if (not anyAvailableQuest) and autoSelectGossip then
         for i, data in ipairs(options) do
-            if IsAutoSelectOption(data.gossipOptionID, onlyOption) then
+            if IsAutoSelectOption(data.gossipOptionID, onlyOption, data) then
                 C_GossipInfo.SelectOption(data.gossipOptionID);
                 API.PrintMessage(L["Auto Select"], data.name);
                 return true
